@@ -1,0 +1,110 @@
+import { Send } from 'lucide-react';
+import { buildTelegramUrl, extractTelegramHandle } from '../lib/pricing.ts';
+import type { SiteSettings } from '../types.ts';
+
+interface FooterProps {
+  settings: SiteSettings;
+}
+
+export function Footer({ settings }: FooterProps) {
+  const supportUrl = buildTelegramUrl(settings.supportTelegramId || settings.supportTelegram);
+  const purchaseUrl = buildTelegramUrl(settings.purchaseTelegramId || settings.supportTelegramId);
+  const supportHandle = extractTelegramHandle(settings.supportTelegramId || settings.supportTelegram);
+  const purchaseHandle = extractTelegramHandle(settings.purchaseTelegramId || '');
+  const showSeparatePurchase = Boolean(purchaseUrl && purchaseHandle && purchaseHandle !== supportHandle);
+
+  return (
+    <footer className="border-t border-slate-200 bg-[#0F172A] text-slate-300">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <div className="text-xl font-extrabold tracking-tight text-white">
+              <bdi>{settings.brandName}</bdi>
+            </div>
+            <p className="mt-3 max-w-sm text-sm leading-7 text-slate-400">
+              {settings.footerSummary}
+            </p>
+          </div>
+
+          <div className="md:col-span-3">
+            <h3 className="text-sm font-semibold text-white">دسترسی سریع</h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-400">
+              <li>
+                <a href="#plans" className="transition-colors hover:text-white">
+                  تعرفه‌ها
+                </a>
+              </li>
+              <li>
+                <a href="#servers" className="transition-colors hover:text-white">
+                  سرورها
+                </a>
+              </li>
+              <li>
+                <a href="#guides" className="transition-colors hover:text-white">
+                  آموزش اتصال
+                </a>
+              </li>
+              <li>
+                <a href="#track" className="transition-colors hover:text-white">
+                  پیگیری سفارش
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <h3 className="text-sm font-semibold text-white">خرید و پشتیبانی</h3>
+            <ul className="mt-3 space-y-2.5 text-sm text-slate-400">
+              {settings.workingHours && <li>{settings.workingHours}</li>}
+              {settings.supportPhone && (
+                <li dir="ltr" className="text-right tabular-nums">
+                  {settings.supportPhone}
+                </li>
+              )}
+              {settings.supportEmail && (
+                <li dir="ltr" className="text-right">
+                  {settings.supportEmail}
+                </li>
+              )}
+              {supportUrl && (
+                <li>
+                  <a
+                    href={supportUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sky-300 transition-colors hover:text-white"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    <span>
+                      پشتیبانی تلگرام {supportHandle ? <bdi>@{supportHandle}</bdi> : ''}
+                    </span>
+                  </a>
+                </li>
+              )}
+              {showSeparatePurchase && (
+                <li>
+                  <a
+                    href={purchaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sky-300 transition-colors hover:text-white"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    <span>
+                      خرید و سفارش <bdi>@{purchaseHandle}</bdi>
+                    </span>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+          <span>{settings.footerCopyright || `© ۱۴۰۵ ${settings.brandName}. تمامی حقوق محفوظ است.`}</span>
+          <span>{settings.footerTagline || 'ارتباط امن با رمزنگاری استاندارد'}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,242 @@
+import { useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Check, CheckCircle2, Clock, Copy, Search, XCircle } from 'lucide-react';
+import { formatNumberFa, formatToman } from '../lib/pricing.ts';
+
+interface TrackedOrder {
+  code: string;
+  planName: string;
+  billingCycleLabel: string;
+  extraDevices: number;
+  totalAmount: number;
+  discountAmount: number;
+  status: 'pending' | 'approved' | 'rejected';
+  subscriptionLink: string;
+  adminNote: string;
+  createdAt: string;
+}
+
+interface OrderTrackingSectionProps {
+  currencyLabel: string;
+  sectionTitle: string;
+  sectionSubtitle: string;
+  initialCode?: string;
+}
+
+const NODE_SCULPTURE = '/src/assets/images/global_nodes_1798673048980.jpg';
+
+export function OrderTrackingSection({
+  currencyLabel,
+  sectionTitle,
+  sectionSubtitle,
+  initialCode = '',
+}: OrderTrackingSectionProps) {
+  const [code, setCode] = useState(initialCode);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [result, setResult] = useState<TrackedOrder | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
+  async function handleTrack(e: FormEvent) {
+    e.preventDefault();
+    const cleaned = code.trim().toUpperCase();
+    if (!cleaned) {
+      setError('لطفاً کد پیگیری سفارش را وارد کنید.');
+      setResult(null);
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+    try {
+      const res = await fetch(`/api/orders/track?code=${encodeURIComponent(cleaned)}`);
+      const data = (await res.json()) as { order?: TrackedOrder; error?: string };
+      if (!res.ok || !data.order) {
+        setError(data.error || 'سفارشی با این کد یافت نشد.');
+        setResult(null);
+      } else {
+        setResult(data.order);
+      }
+    } catch {
+      setError('خطا در برقراری ارتباط با سرور. دوباره تلاش کنید.');
+      setResult(null);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleCopyLink(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <section id="track" className="scroll-mt-24 border-t border-slate-200/80 bg-white py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="flex min-w-0 flex-col justify-center lg:col-span-7">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {sectionTitle || 'پیگیری سفارش و دریافت لینک اشتراک'}
+            </h2>
+            {sectionSubtitle && (
+              <p className="mt-2.5 max-w-xl text-sm leading-7 text-slate-600">{sectionSubtitle}</p>
+            )}
+
+            <form onSubmit={handleTrack} className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <div className="relative flex-1">
+                <label htmlFor="track-code-input" className="sr-only">
+                  کد پیگیری سفارش
+                </label>
+                <input
+                  id="track-code-input"
+                  type="text"
+                  dir="ltr"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  placeholder="NV-1042"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-left font-mono text-sm uppercase tracking-wider text-slate-900 transition-colors placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0F172A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-60"
+              >
+                <Search className="h-4 w-4" />
+                <span>{loading ? 'در حال جستجو...' : 'بررسی وضعیت'}</span>
+              </button>
+            </form>
+
+            <AnimatePresence mode="wait">
+              {error && (
+                <motion.p
+                  key="track-error"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="mt-4 text-sm font-medium text-rose-600"
+                >
+                  {error}
+                </motion.p>
+              )}
+
+              {result && (
+                <motion.div
+                  key={result.code}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                      <span className="text-xs text-slate-500">کد سفارش</span>
+                      <div className="font-mono text-base font-semibold tabular-nums text-slate-900">
+                        {result.code}
+                      </div>
+                    </div>
+                    <div
+                      className={`inline-flex items-center gap-1.5 text-sm font-semibold ${
+                        result.status === 'approved'
+                          ? 'text-emerald-700'
+                          : result.status === 'rejected'
+                            ? 'text-rose-700'
+                            : 'text-amber-700'
+                      }`}
+                    >
+                      {result.status === 'approved' && <CheckCircle2 className="h-4 w-4" />}
+                      {result.status === 'pending' && <Clock className="h-4 w-4" />}
+                      {result.status === 'rejected' && <XCircle className="h-4 w-4" />}
+                      <span>
+                        {result.status === 'approved'
+                          ? 'تایید شده و فعال'
+                          : result.status === 'rejected'
+                            ? 'تایید نشده'
+                            : 'در انتظار تایید پرداخت'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+                    <div>
+                      <span className="text-xs text-slate-500">پلن انتخابی</span>
+                      <div className="mt-0.5 font-semibold text-slate-900">
+                        {result.planName} · {result.billingCycleLabel}
+                      </div>
+                    </div>
+                    <div>
+                      <span className="text-xs text-slate-500">کاربر اضافی</span>
+                      <div className="mt-0.5 tabular-nums font-semibold text-slate-900">
+                        {result.extraDevices > 0 ? `${formatNumberFa(result.extraDevices)} دستگاه` : 'ندارد'}
+                      </div>
+                    </div>
+                    <div>
+                      <span className="text-xs text-slate-500">مبلغ فاکتور</span>
+                      <div className="mt-0.5 tabular-nums font-semibold text-slate-900">
+                        {formatToman(result.totalAmount, currencyLabel)}
+                      </div>
+                    </div>
+                  </div>
+
+                  {result.adminNote && (
+                    <p className="mt-4 border-t border-slate-200 pt-3 text-xs leading-6 text-slate-600">
+                      یادداشت پشتیبانی: {result.adminNote}
+                    </p>
+                  )}
+
+                  {result.status === 'approved' && result.subscriptionLink && (
+                    <div className="mt-4 border-t border-slate-200 pt-4">
+                      <label className="text-xs font-medium text-slate-600">
+                        لینک اشتراک هوشمند شما
+                      </label>
+                      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                        <input
+                          type="text"
+                          dir="ltr"
+                          readOnly
+                          value={result.subscriptionLink}
+                          className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-800"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleCopyLink(result.subscriptionLink)}
+                          className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+                        >
+                          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                          <span>{copied ? 'کپی شد' : 'کپی لینک'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl bg-[#0F172A] lg:col-span-5">
+            {!imgError ? (
+              <img
+                src={NODE_SCULPTURE}
+                alt="ساختار رمزنگاری‌شده اتصال خصوصی"
+                referrerPolicy="no-referrer"
+                onError={() => setImgError(true)}
+                className="h-full min-h-[250px] w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full min-h-[250px] items-center justify-center text-slate-400">
+                <CheckCircle2 className="h-10 w-10" />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

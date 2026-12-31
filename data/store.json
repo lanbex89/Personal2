@@ -1,0 +1,497 @@
+{
+  "admin": {
+    "username": "lanbex",
+    "passwordSalt": "5ddc6d4c8639de3981cafbe335b93d0c",
+    "passwordHash": "b5b2254912d9f7b636ae5f40147f6f9d7176d4416006e9f0ef81ae570b266c72f6b69cb5abdbdb29cdc318e4809596adaee8cb158487a2c3ce470cf0343778d9"
+  },
+  "settings": {
+    "brandName": "Lanbex VPN",
+    "navCtaText": "خرید اشتراک",
+    "heroEyebrow": "زیرساخت اختصاصی اروپا · پروتکل‌های VLESS Reality و WireGuard",
+    "heroTitle": "دسترسی آزاد، سریع و رمزنگاری‌شده در هر لحظه",
+    "heroSubtitle": "اشتراک‌های اختصاصی Lanbex VPN با سرورهای کم‌جمعیت اروپا، پروتکل‌های نسل جدید و تحویل آنی از طریق تلگرام روی تمام دستگاه‌ها.",
+    "heroCtaText": "مشاهده تعرفه‌ها",
+    "heroSecondaryCta": "پشتیبانی در تلگرام",
+    "heroBadgeText": "رمزنگاری سراسری بدون ذخیره گزارش فعالیت",
+    "heroImageUrl": "/src/assets/images/hero_vpn_network_1798673047992.jpg",
+    "announcementEnabled": true,
+    "announcementText": "تخفیف ۱۵ درصدی ویژه اولین خرید با کد WELCOME15 فعال است.",
+    "announcementLinkText": "انتخاب اشتراک",
+    "plansSectionTitle": "تعرفه‌های اشتراک",
+    "plansSectionSubtitle": "همه پلن‌ها با تحویل هوشمند، قابلیت تمدید بدون تغییر لینک و پشتیبانی تمام‌وقت ارائه می‌شوند.",
+    "serversSectionTitle": "سرورها و لوکیشن‌های فعال",
+    "serversSectionSubtitle": "تمامی نودها روی دیتاسنترهای معتبر اروپایی با پورت ۱۰ گیگابیت و پایش مداوم ظرفیت میزبانی می‌شوند.",
+    "guidesSectionTitle": "آموزش اتصال روی تمام دستگاه‌ها",
+    "guidesSectionSubtitle": "فقط در کمتر از یک دقیقه لینک اشتراک خود را وارد برنامه کنید و متصل شوید.",
+    "faqSectionTitle": "سوالات متداول",
+    "faqSectionSubtitle": "پاسخ کوتاه و شفاف به رایج‌ترین پرسش‌های پیش از خرید",
+    "trackSectionTitle": "پیگیری سفارش و دریافت لینک اشتراک",
+    "trackSectionSubtitle": "اگر سفارش خود را از طریق فرم سایت ثبت کرده‌اید، کد پیگیری (مثلاً NV-1042) را وارد کنید تا وضعیت تایید و لینک اتصال نمایش داده شود.",
+    "extraDevicePriceMonthly": 35000,
+    "currencyLabel": "تومان",
+    "purchaseMode": "telegram",
+    "purchaseTelegramId": "lanbex_support",
+    "supportTelegramId": "lanbex_support",
+    "supportTelegram": "https://t.me/lanbex_support",
+    "telegramOrderPrefix": "سلام، قصد خرید اشتراک از Lanbex VPN را دارم:",
+    "telegramButtonText": "ادامه و خرید در تلگرام",
+    "supportEmail": "support@lanbexvpn.com",
+    "supportPhone": "",
+    "workingHours": "همه‌روزه پاسخگو در تلگرام",
+    "footerSummary": "زیرساخت اختصاصی Lanbex VPN برای اتصال پایدار، بدون قطعی و با حفظ کامل حریم خصوصی کاربران.",
+    "footerCopyright": "© ۱۴۰۵ Lanbex VPN. تمامی حقوق محفوظ است.",
+    "footerTagline": "ارتباط امن با رمزنگاری استاندارد",
+    "maintenanceMode": false,
+    "maintenanceMessage": "در حال ارتقای سرورها هستیم. ثبت سفارش جدید تا چند دقیقه دیگر مجدداً فعال می‌شود.",
+    "statUptime": "۹۹.۹٪",
+    "statActiveUsers": "۴٬۲۰۰+",
+    "statAvgDelivery": "زیر ۵ دقیقه",
+    "statServerCount": "۶ کشور"
+  },
+  "plans": [
+    {
+      "id": "plan-lite",
+      "name": "پایه",
+      "tagline": "مناسب استفاده روزمره، شبکه‌های اجتماعی و وب‌گردی",
+      "trafficGb": 50,
+      "maxDevices": 2,
+      "protocols": [
+        "VLESS Reality",
+        "Trojan"
+      ],
+      "features": [
+        "۵۰ گیگابایت ترافیک پرسرعت",
+        "اتصال همزمان ۲ دستگاه",
+        "دسترسی به سرورهای آلمان و هلند",
+        "مناسب همراه اول، ایرانسل و وای‌فای",
+        "پشتیبانی پاسخگو در تلگرام"
+      ],
+      "pricing": {
+        "monthly": 119000,
+        "quarterly": 325000,
+        "semiannual": 615000,
+        "annual": 1140000
+      },
+      "featured": false,
+      "highlightLabel": "",
+      "active": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "plan-pro",
+      "name": "حرفه‌ای",
+      "tagline": "انتخاب اول برای استریم، تماس تصویری و کار آنلاین",
+      "trafficGb": 120,
+      "maxDevices": 3,
+      "protocols": [
+        "VLESS Reality",
+        "WireGuard",
+        "Trojan"
+      ],
+      "features": [
+        "۱۲۰ گیگابایت ترافیک تضمینی",
+        "اتصال همزمان ۳ دستگاه",
+        "دسترسی به تمام ۶ لوکیشن اروپا و آسیا",
+        "پینگ پایین برای گیم و ترید",
+        "لینک اشتراک هوشمند با آپدیت خودکار",
+        "تعویض رایگان لوکیشن در صورت اختلال"
+      ],
+      "pricing": {
+        "monthly": 189000,
+        "quarterly": 499000,
+        "semiannual": 949000,
+        "annual": 1690000
+      },
+      "featured": true,
+      "highlightLabel": "پیشنهاد ویژه",
+      "active": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "plan-unlimited",
+      "name": "نامحدود خانواده",
+      "tagline": "حجم نامحدود برای تیم‌ها، خانه‌ها و کاربران پرمصرف",
+      "trafficGb": 0,
+      "maxDevices": 5,
+      "protocols": [
+        "VLESS Reality",
+        "WireGuard",
+        "ShadowTLS"
+      ],
+      "features": [
+        "ترافیک کاملاً نامحدود (مصرف منصفانه)",
+        "اتصال همزمان ۵ دستگاه",
+        "آی‌پی ثابت اختصاصی برای ترید و فریلنسری",
+        "دسترسی اولویت‌دار به سرورهای پینگ پایین",
+        "گارانتی بازگشت وجه ۷ روزه",
+        "پشتیبانی اولویت‌دار مستقیم در تلگرام"
+      ],
+      "pricing": {
+        "monthly": 299000,
+        "quarterly": 799000,
+        "semiannual": 1490000,
+        "annual": 2690000
+      },
+      "featured": false,
+      "highlightLabel": "آی‌پی ثابت",
+      "active": true,
+      "sortOrder": 3
+    }
+  ],
+  "servers": [
+    {
+      "id": "srv-de",
+      "country": "آلمان",
+      "city": "فرانکفورت",
+      "code": "DE-FRA-01",
+      "flag": "🇩🇪",
+      "protocols": [
+        "VLESS Reality",
+        "WireGuard"
+      ],
+      "pingMs": 68,
+      "loadPercent": 34,
+      "active": true,
+      "note": "مناسب وب‌گردی، یوتیوب ۴K و ترید"
+    },
+    {
+      "id": "srv-nl",
+      "country": "هلند",
+      "city": "آمستردام",
+      "code": "NL-AMS-02",
+      "flag": "🇳🇱",
+      "protocols": [
+        "VLESS Reality",
+        "Trojan"
+      ],
+      "pingMs": 74,
+      "loadPercent": 41,
+      "active": true,
+      "note": "پهنای باند ۱۰ گیگابیت و مناسب دانلود"
+    },
+    {
+      "id": "srv-fi",
+      "country": "فنلاند",
+      "city": "هلسینکی",
+      "code": "FI-HEL-01",
+      "flag": "🇫🇮",
+      "protocols": [
+        "VLESS Reality",
+        "ShadowTLS"
+      ],
+      "pingMs": 82,
+      "loadPercent": 27,
+      "active": true,
+      "note": "پایداری عالی روی اینترنت همراه"
+    },
+    {
+      "id": "srv-tr",
+      "country": "ترکیه",
+      "city": "استانبول",
+      "code": "TR-IST-01",
+      "flag": "🇹🇷",
+      "protocols": [
+        "WireGuard",
+        "Trojan"
+      ],
+      "pingMs": 42,
+      "loadPercent": 52,
+      "active": true,
+      "note": "کمترین پینگ برای بازی آنلاین و تماس"
+    },
+    {
+      "id": "srv-fr",
+      "country": "فرانسه",
+      "city": "پاریس",
+      "code": "FR-PAR-01",
+      "flag": "🇫🇷",
+      "protocols": [
+        "VLESS Reality"
+      ],
+      "pingMs": 79,
+      "loadPercent": 30,
+      "active": true,
+      "note": "آی‌پی تمیز برای سرویس‌های هوش مصنوعی"
+    },
+    {
+      "id": "srv-ch",
+      "country": "سوئیس",
+      "city": "زوریخ",
+      "code": "CH-ZRH-01",
+      "flag": "🇨🇭",
+      "protocols": [
+        "WireGuard",
+        "ShadowTLS"
+      ],
+      "pingMs": 86,
+      "loadPercent": 19,
+      "active": true,
+      "note": "حریم خصوصی حداکثری و دیتاسنتر امن"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn-welcome",
+      "code": "WELCOME15",
+      "type": "percent",
+      "value": 15,
+      "maxUses": 200,
+      "usedCount": 28,
+      "minOrderAmount": 100000,
+      "active": true,
+      "expiresAt": "2027-12-31",
+      "description": "تخفیف ۱۵ درصدی اولین خرید کاربران جدید"
+    },
+    {
+      "id": "cpn-vip",
+      "code": "LANBEX50K",
+      "type": "fixed",
+      "value": 50000,
+      "maxUses": 50,
+      "usedCount": 9,
+      "minOrderAmount": 300000,
+      "active": true,
+      "expiresAt": "2027-06-30",
+      "description": "۵۰ هزار تومان تخفیف روی خریدهای سه‌ماهه به بالا"
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "pay-card",
+      "type": "card",
+      "title": "کارت به کارت بانکی",
+      "accountValue": "۶۰۳۷-۹۹۷۵-۸۲۱۰-۴۹۳۲",
+      "holderName": "Lanbex VPN",
+      "bankOrNetwork": "بانک ملی ایران",
+      "instructions": "مبلغ نهایی را به شماره کارت بالا واریز کنید و ۴ رقم آخر کارت یا کد پیگیری را در فرم یا تلگرام ارسال نمایید.",
+      "active": true
+    },
+    {
+      "id": "pay-usdt",
+      "type": "crypto",
+      "title": "تتر (USDT - TRC20)",
+      "accountValue": "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
+      "holderName": "Lanbex VPN Treasury",
+      "bankOrNetwork": "شبکه ترون (TRC20)",
+      "instructions": "معادل دلاری فاکتور را فقط روی شبکه TRC20 ارسال کنید و هش تراکنش (TxID) را ثبت نمایید.",
+      "active": true
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "question": "بعد از پرداخت، اشتراک چطور تحویل داده می‌شود؟",
+      "answer": "با زدن روی دکمه خرید در هر پلن، مستقیم با پیام آماده به تلگرام پشتیبانی هدایت می‌شوید و پس از تایید واریز (معمولاً زیر ۵ دقیقه) لینک اشتراک اختصاصی تحویل شما می‌گردد.",
+      "active": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "faq-2",
+      "question": "روی کدام سیستم‌عامل‌ها و اپراتورها کار می‌کند؟",
+      "answer": "سرورهای Lanbex VPN با اندروید، آیفون (iOS)، ویندوز و مک‌او‌اس سازگار هستند و روی همراه اول، ایرانسل، رایتل، مخابرات، شاتل و فیبر نوری عملکرد پایداری دارند.",
+      "active": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "faq-3",
+      "question": "اگر حجم اشتراک زودتر تمام شود یا نیاز به دستگاه اضافه باشد؟",
+      "answer": "در هنگام خرید می‌توانید تعداد دستگاه‌های اضافی را انتخاب کنید. همچنین هر زمان از طریق تلگرام پشتیبانی می‌توانید حجم یا مدت اشتراک فعلی خود را بدون تغییر لینک تمدید نمایید.",
+      "active": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "faq-4",
+      "question": "آیا آی‌پی سرورها برای ترید و هوش مصنوعی مناسب است؟",
+      "answer": "بله، سرورهای آلمان، فرانسه و سوئیس دارای آی‌پی تمیز دیتاسنترهای معتبر اروپایی هستند و در پلن نامحدود امکان ارائه آی‌پی ثابت اختصاصی نیز وجود دارد.",
+      "active": true,
+      "sortOrder": 4
+    }
+  ],
+  "guides": [
+    {
+      "id": "guide-ios",
+      "platform": "آیفون و آیپد (iOS)",
+      "appName": "Streisand یا V2Box",
+      "appUrl": "https://apps.apple.com/us/app/streisand/id6450534064",
+      "steps": [
+        "اپلیکیشن Streisand یا V2Box را از اپ‌استور نصب کنید.",
+        "لینک اشتراک تحویل گرفته‌شده از تلگرام یا بخش پیگیری سفارش را کپی کنید.",
+        "در برنامه روی علامت + بزنید و گزینه Import from Clipboard را انتخاب نمایید.",
+        "یک لوکیشن را انتخاب کرده و دکمه اتصال را لمس کنید."
+      ],
+      "active": true
+    },
+    {
+      "id": "guide-android",
+      "platform": "اندروید (Android)",
+      "appName": "V2Box",
+      "appUrl": "https://play.google.com/store/apps/details?id=dev.hexasoftware.v2box",
+      "steps": [
+        "اپلیکیشن V2Box را از گوگل‌پلی دانلود و نصب کنید.",
+        "لینک اشتراک دریافت‌شده را کپی کرده و در برنامه وارد تب Configs شوید.",
+        "روی علامت + بزنید و گزینه Import v2ray uri from clipboard را انتخاب نمایید.",
+        "سرور موردنظر را انتخاب کرده و دکمه اتصال را لمس کنید."
+      ],
+      "active": true
+    },
+    {
+      "id": "guide-windows",
+      "platform": "ویندوز (Windows)",
+      "appName": "Hiddify یا v2rayN",
+      "appUrl": "https://github.com/hiddify/hiddify-app/releases",
+      "steps": [
+        "نسخه ویندوز برنامه Hiddify را اجرا کنید.",
+        "گزینه پروفایل جدید را انتخاب کرده و لینک اشتراک را جای‌گذاری کنید.",
+        "در صفحه اصلی دکمه مرکزی اتصال را بزنید تا تمام سیستم محافظت شود."
+      ],
+      "active": true
+    },
+    {
+      "id": "guide-mac",
+      "platform": "مک‌او‌اس (macOS)",
+      "appName": "Hiddify یا FoXray",
+      "appUrl": "https://github.com/hiddify/hiddify-app/releases",
+      "steps": [
+        "اپلیکیشن Hiddify یا FoXray را نصب و مجوز VPN سیستم را تایید کنید.",
+        "لینک اشتراک را وارد کرده و لیست سرورها را به‌روزرسانی کنید.",
+        "به سریع‌ترین سرور (معمولاً آلمان یا ترکیه) متصل شوید."
+      ],
+      "active": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1001",
+      "code": "NV-1042",
+      "planId": "plan-pro",
+      "planName": "حرفه‌ای",
+      "billingCycle": "quarterly",
+      "extraDevices": 0,
+      "customerName": "سارا محمدی",
+      "customerContact": "@sara_mhd",
+      "paymentMethodId": "pay-card",
+      "paymentMethodTitle": "کارت به کارت بانکی",
+      "receiptRef": "8841",
+      "couponCode": "WELCOME15",
+      "subtotal": 499000,
+      "discountAmount": 74850,
+      "totalAmount": 424150,
+      "status": "approved",
+      "subscriptionLink": "https://sub.lanbexvpn.com/api/v1/client/sub?token=lx_demo_sara_1042",
+      "adminNote": "واریز بانک ملی تایید شد.",
+      "createdAt": "2026-12-23T09:15:00.000Z",
+      "updatedAt": "2026-12-23T09:20:00.000Z"
+    },
+    {
+      "id": "ord-1002",
+      "code": "NV-1043",
+      "planId": "plan-unlimited",
+      "planName": "نامحدود خانواده",
+      "billingCycle": "monthly",
+      "extraDevices": 1,
+      "customerName": "مهدی رضایی",
+      "customerContact": "mehdi.rezaei@gmail.com",
+      "paymentMethodId": "pay-usdt",
+      "paymentMethodTitle": "تتر (USDT - TRC20)",
+      "receiptRef": "tx98a3...f41c",
+      "couponCode": "",
+      "subtotal": 334000,
+      "discountAmount": 0,
+      "totalAmount": 334000,
+      "status": "approved",
+      "subscriptionLink": "https://sub.lanbexvpn.com/api/v1/client/sub?token=lx_demo_mehdi_1043",
+      "adminNote": "تراکنش TRC20 تایید شد.",
+      "createdAt": "2026-12-25T14:40:00.000Z",
+      "updatedAt": "2026-12-25T14:44:00.000Z"
+    },
+    {
+      "id": "ord-1003",
+      "code": "NV-1044",
+      "planId": "plan-lite",
+      "planName": "پایه",
+      "billingCycle": "semiannual",
+      "extraDevices": 0,
+      "customerName": "نگار حسینی",
+      "customerContact": "@negar_hs",
+      "paymentMethodId": "pay-card",
+      "paymentMethodTitle": "کارت به کارت بانکی",
+      "receiptRef": "5519",
+      "couponCode": "LANBEX50K",
+      "subtotal": 615000,
+      "discountAmount": 50000,
+      "totalAmount": 565000,
+      "status": "approved",
+      "subscriptionLink": "https://sub.lanbexvpn.com/api/v1/client/sub?token=lx_demo_negar_1044",
+      "adminNote": "تحویل انجام شد.",
+      "createdAt": "2026-12-27T18:10:00.000Z",
+      "updatedAt": "2026-12-27T18:16:00.000Z"
+    },
+    {
+      "id": "ord-1004",
+      "code": "NV-1045",
+      "planId": "plan-pro",
+      "planName": "حرفه‌ای",
+      "billingCycle": "monthly",
+      "extraDevices": 0,
+      "customerName": "امیر کاظمی",
+      "customerContact": "@amir_kz89",
+      "paymentMethodId": "pay-card",
+      "paymentMethodTitle": "کارت به کارت بانکی",
+      "receiptRef": "2934",
+      "couponCode": "",
+      "subtotal": 189000,
+      "discountAmount": 0,
+      "totalAmount": 189000,
+      "status": "pending",
+      "subscriptionLink": "",
+      "adminNote": "",
+      "createdAt": "2026-12-29T16:25:00.000Z",
+      "updatedAt": "2026-12-29T16:25:00.000Z"
+    },
+    {
+      "id": "ord-1005",
+      "code": "NV-1046",
+      "planId": "plan-pro",
+      "planName": "حرفه‌ای",
+      "billingCycle": "annual",
+      "extraDevices": 0,
+      "customerName": "فرزاد نادری",
+      "customerContact": "farzad.n@yahoo.com",
+      "paymentMethodId": "pay-card",
+      "paymentMethodTitle": "کارت به کارت بانکی",
+      "receiptRef": "7710",
+      "couponCode": "WELCOME15",
+      "subtotal": 1690000,
+      "discountAmount": 253500,
+      "totalAmount": 1436500,
+      "status": "approved",
+      "subscriptionLink": "https://sub.lanbexvpn.com/api/v1/client/sub?token=lx_demo_farzad_1046",
+      "adminNote": "پلن سالانه با موفقیت فعال شد.",
+      "createdAt": "2026-12-28T11:00:00.000Z",
+      "updatedAt": "2026-12-28T11:12:00.000Z"
+    }
+  ],
+  "loginLogs": [
+    {
+      "id": "log-e594718e",
+      "timestamp": "2026-12-31T09:19:28.385Z",
+      "ip": "127.0.0.1",
+      "success": true,
+      "reason": "ورود موفق"
+    },
+    {
+      "id": "log-522caa17",
+      "timestamp": "2026-12-30T23:37:59.744Z",
+      "ip": "127.0.0.1",
+      "success": true,
+      "reason": "ورود موفق"
+    },
+    {
+      "id": "log-init",
+      "timestamp": "2026-12-30T23:37:58.243Z",
+      "ip": "system",
+      "success": true,
+      "reason": "راه‌اندازی اولیه فروشگاه"
+    }
+  ]
+}

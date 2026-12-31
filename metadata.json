@@ -1,0 +1,6 @@
+{
+  "name": "نوا نت",
+  "description": "فروشگاه اشتراک وی‌پی‌ان پرسرعت با پنل مدیریت یکپارچه، مدیریت تعرفه‌ها، کدهای تخفیف، سرورها و تحویل سفارش.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
