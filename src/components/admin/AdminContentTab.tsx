@@ -326,7 +326,7 @@ export function AdminContentTab({
           <div className="border-b border-slate-200 pb-3">
             <h2 className="text-base font-bold text-slate-900">تنظیمات تلگرام برای خرید و پشتیبانی</h2>
             <p className="mt-1 text-xs text-slate-500">
-              آیدی تلگرام را با یا بدون @ وارد کنید (مثلاً lanbex_support). لینک مستقیم برای دکمه‌های خرید و پشتیبانی به‌صورت خودکار ساخته می‌شود.
+              آیدی تلگرام را با یا بدون @ وارد کنید (مثلاً lanbexvpn_supportbot). لینک مستقیم برای دکمه‌های خرید و پشتیبانی به‌صورت خودکار ساخته می‌شود.
             </p>
           </div>
 
@@ -361,7 +361,7 @@ export function AdminContentTab({
                 id="purchase-tg-id"
                 type="text"
                 dir="ltr"
-                placeholder="@lanbex_support"
+                placeholder="@lanbexvpn_supportbot"
                 value={form.purchaseTelegramId}
                 onChange={(e) => updateForm({ ...form, purchaseTelegramId: e.target.value })}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-left font-mono text-sm focus:border-[#1D4ED8] focus:outline-none"
@@ -397,7 +397,7 @@ export function AdminContentTab({
                 id="support-tg-id"
                 type="text"
                 dir="ltr"
-                placeholder="@lanbex_support"
+                placeholder="@lanbexvpn_supportbot"
                 value={form.supportTelegramId}
                 onChange={(e) => updateForm({ ...form, supportTelegramId: e.target.value })}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-left font-mono text-sm focus:border-[#1D4ED8] focus:outline-none"
