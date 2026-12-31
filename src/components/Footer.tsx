@@ -14,7 +14,7 @@ export function Footer({ settings }: FooterProps) {
   const showSeparatePurchase = Boolean(purchaseUrl && purchaseHandle && purchaseHandle !== supportHandle);
 
   return (
-    <footer className="border-t border-slate-200 bg-[#0F172A] text-slate-300">
+    <footer className="border-t border-slate-200 bg-[#0F172A] text-slate-300 transition-colors duration-300 dark:border-slate-800/80 dark:bg-[#050810]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -30,22 +30,22 @@ export function Footer({ settings }: FooterProps) {
             <h3 className="text-sm font-semibold text-white">دسترسی سریع</h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-400">
               <li>
-                <a href="#plans" className="transition-colors hover:text-white">
+                <a href="#plans" className="inline-block transition-all hover:-translate-x-0.5 hover:text-white">
                   تعرفه‌ها
                 </a>
               </li>
               <li>
-                <a href="#servers" className="transition-colors hover:text-white">
+                <a href="#servers" className="inline-block transition-all hover:-translate-x-0.5 hover:text-white">
                   سرورها
                 </a>
               </li>
               <li>
-                <a href="#guides" className="transition-colors hover:text-white">
+                <a href="#guides" className="inline-block transition-all hover:-translate-x-0.5 hover:text-white">
                   آموزش اتصال
                 </a>
               </li>
               <li>
-                <a href="#track" className="transition-colors hover:text-white">
+                <a href="#track" className="inline-block transition-all hover:-translate-x-0.5 hover:text-white">
                   پیگیری سفارش
                 </a>
               </li>
@@ -100,7 +100,7 @@ export function Footer({ settings }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
           <span>{settings.footerCopyright || `© ۱۴۰۵ ${settings.brandName}. تمامی حقوق محفوظ است.`}</span>
           <span>{settings.footerTagline || 'ارتباط امن با رمزنگاری استاندارد'}</span>
         </div>
