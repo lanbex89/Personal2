@@ -27,7 +27,7 @@
     "faqSectionSubtitle": "پاسخ کوتاه و شفاف به رایج‌ترین پرسش‌های پیش از خرید",
     "trackSectionTitle": "پیگیری سفارش و دریافت لینک اشتراک",
     "trackSectionSubtitle": "اگر سفارش خود را از طریق فرم سایت ثبت کرده‌اید، کد پیگیری (مثلاً NV-1042) را وارد کنید تا وضعیت تایید و لینک اتصال نمایش داده شود.",
-    "extraDevicePriceMonthly": 35000,
+    "extraDevicePriceMonthly": 30000,
     "currencyLabel": "تومان",
     "purchaseMode": "telegram",
     "purchaseTelegramId": "lanbexvpn_supportbot",
@@ -65,10 +65,10 @@
         "آی پی ثابت"
       ],
       "pricing": {
-        "monthly": 15000,
-        "quarterly": 40500,
-        "semiannual": 76500,
-        "annual": 135000
+        "monthly": 30000,
+        "quarterly": 90000,
+        "semiannual": 180000,
+        "annual": 360000
       },
       "featured": false,
       "highlightLabel": "",
@@ -93,10 +93,10 @@
         "پشتیبانی پاسخگو در تلگرام"
       ],
       "pricing": {
-        "monthly": 75000,
-        "quarterly": 125000,
-        "semiannual": 175000,
-        "annual": 240000
+        "monthly": 105000,
+        "quarterly": 165000,
+        "semiannual": 255000,
+        "annual": 435000
       },
       "featured": false,
       "highlightLabel": "",
@@ -122,10 +122,10 @@
         "تعویض رایگان لوکیشن در صورت اختلال"
       ],
       "pricing": {
-        "monthly": 180000,
-        "quarterly": 250000,
-        "semiannual": 300000,
-        "annual": 450000
+        "monthly": 270000,
+        "quarterly": 330000,
+        "semiannual": 420000,
+        "annual": 600000
       },
       "featured": true,
       "highlightLabel": "پیشنهاد ویژه",
@@ -152,9 +152,9 @@
       ],
       "pricing": {
         "monthly": 500000,
-        "quarterly": 750000,
-        "semiannual": 1000000,
-        "annual": 1750000
+        "quarterly": 560000,
+        "semiannual": 650000,
+        "annual": 830000
       },
       "featured": false,
       "highlightLabel": "آی‌پی ثابت",
