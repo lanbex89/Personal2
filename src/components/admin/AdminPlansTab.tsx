@@ -18,7 +18,7 @@ function emptyPlan(): VpnPlan {
     tagline: '',
     trafficGb: 80,
     maxDevices: 2,
-    protocols: ['VLESS Reality', 'WireGuard'],
+    protocols: ['VLESS Reality', 'Trojan'],
     features: ['سرعت بالا بدون افت', 'پشتیبانی تمام‌وقت'],
     pricing: {
       monthly: 150000,

@@ -42,9 +42,15 @@ export function PlansSection({
   return (
     <section
       id="plans"
-      className="scroll-mt-24 border-t border-slate-200/80 bg-white py-20 transition-colors duration-300 lg:py-24 dark:border-slate-800/80 dark:bg-[#0B1120]"
+      className="relative scroll-mt-24 overflow-hidden border-t border-zinc-200/80 bg-white py-20 transition-colors duration-300 lg:py-24 dark:border-zinc-800/80 dark:bg-[#0D0D12]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle crimson ambient corner glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-red-600/6 blur-[110px] dark:bg-red-600/14"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -53,19 +59,19 @@ export function PlansSection({
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-xl"
           >
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
               {sectionTitle || 'تعرفه‌های اشتراک'}
             </h2>
             {sectionSubtitle && (
-              <p className="mt-2.5 text-sm leading-7 text-slate-600 sm:text-base dark:text-slate-400">
+              <p className="mt-2.5 text-sm leading-7 text-zinc-600 sm:text-base dark:text-zinc-400">
                 {sectionSubtitle}
               </p>
             )}
           </motion.div>
 
-          {/* Interactive segmented billing switcher with sliding highlight */}
+          {/* Interactive segmented billing switcher with sliding crimson highlight */}
           <div
-            className="grid w-full grid-cols-4 items-center gap-1 rounded-xl bg-slate-100 p-1 sm:inline-flex sm:w-auto dark:border dark:border-slate-800 dark:bg-slate-900"
+            className="grid w-full grid-cols-4 items-center gap-1 rounded-xl bg-zinc-100 p-1 sm:inline-flex sm:w-auto dark:border dark:border-zinc-800 dark:bg-zinc-900"
             role="tablist"
             aria-label="دوره پرداخت"
           >
@@ -80,15 +86,15 @@ export function PlansSection({
                   onClick={() => setCycle(item)}
                   className={`relative shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-center text-xs font-semibold transition-colors sm:px-4 ${
                     active
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                      ? 'text-zinc-950 dark:text-white'
+                      : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="billing-cycle-indicator"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-blue-600"
+                      className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-red-600"
                     />
                   )}
                   <span className="relative z-10">{BILLING_CYCLE_LABELS[item]}</span>
@@ -105,14 +111,20 @@ export function PlansSection({
         )}
 
         {plans.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-16 text-center dark:border-slate-800 dark:bg-slate-900/50">
-            <Layers className="mx-auto h-8 w-8 text-slate-400" />
-            <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+          <div className="mt-12 rounded-2xl border border-zinc-200 bg-zinc-50 px-6 py-16 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
+            <Layers className="mx-auto h-8 w-8 text-zinc-400" />
+            <p className="mt-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
               در حال حاضر تعرفه فعالی برای نمایش وجود ندارد.
             </p>
           </div>
         ) : (
-          <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-7">
+          <div
+            className={`mt-12 grid gap-6 ${
+              plans.length >= 4
+                ? 'sm:grid-cols-2 lg:grid-cols-4 lg:gap-5'
+                : 'lg:grid-cols-3 lg:gap-7'
+            }`}
+          >
             {plans.map((plan, index) => {
               const months = BILLING_CYCLE_MONTHS[cycle];
               const price = plan.pricing[cycle];
@@ -132,19 +144,21 @@ export function PlansSection({
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   whileHover={{ y: -5 }}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-7 transition-shadow duration-300 ${
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border ${
+                    plans.length >= 4 ? 'p-5 xl:p-6' : 'p-7'
+                  } transition-shadow duration-300 ${
                     plan.featured
-                      ? 'border-[#1D4ED8] bg-[#0F172A] text-white shadow-xl shadow-blue-950/15 hover:shadow-2xl hover:shadow-blue-900/25 dark:border-blue-500/80 dark:bg-gradient-to-b dark:from-[#0F1E3A] dark:to-[#0A1224] dark:shadow-blue-950/50'
-                      : 'border-slate-200 bg-[#F8FAFC] text-slate-900 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-slate-700'
+                      ? 'featured-rim border-transparent bg-gradient-to-b from-[#1A090C] via-[#120A0D] to-[#0B0B0F] text-white shadow-2xl shadow-red-950/25 hover:shadow-red-900/35 dark:from-[#210A0E] dark:via-[#120B0E] dark:to-[#09090D]'
+                      : 'border-zinc-200 bg-[#F8F8FA] text-zinc-950 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:border-zinc-800 dark:bg-[#13131A] dark:text-zinc-100 dark:hover:border-zinc-700'
                   }`}
                 >
-                  {/* Cursor-tracking spotlight glow */}
+                  {/* Cursor-tracking crimson spotlight glow */}
                   <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
                       plan.featured
-                        ? '[background:radial-gradient(280px_circle_at_var(--mx,50%)_var(--my,50%),rgba(56,189,248,0.16),transparent_70%)]'
-                        : '[background:radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(29,78,216,0.08),transparent_70%)] dark:[background:radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(56,189,248,0.1),transparent_70%)]'
+                        ? '[background:radial-gradient(290px_circle_at_var(--mx,50%)_var(--my,50%),rgba(239,68,68,0.2),transparent_70%)]'
+                        : '[background:radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(220,38,38,0.08),transparent_70%)] dark:[background:radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(239,68,68,0.12),transparent_70%)]'
                     }`}
                   />
 
@@ -155,8 +169,8 @@ export function PlansSection({
                         <span
                           className={`shrink-0 text-xs font-semibold ${
                             plan.featured
-                              ? 'text-sky-300'
-                              : 'text-[#1D4ED8] dark:text-sky-400'
+                              ? 'text-red-400'
+                              : 'text-red-600 dark:text-red-400'
                           }`}
                         >
                           {plan.highlightLabel}
@@ -166,7 +180,7 @@ export function PlansSection({
 
                     <p
                       className={`mt-2 min-h-[2.75rem] text-sm leading-6 ${
-                        plan.featured ? 'text-slate-300' : 'text-slate-600 dark:text-slate-400'
+                        plan.featured ? 'text-zinc-300' : 'text-zinc-600 dark:text-zinc-400'
                       }`}
                     >
                       {plan.tagline}
@@ -176,8 +190,8 @@ export function PlansSection({
                     <div
                       className={`mt-6 border-y py-5 ${
                         plan.featured
-                          ? 'border-slate-700/80'
-                          : 'border-slate-200 dark:border-slate-800'
+                          ? 'border-white/12'
+                          : 'border-zinc-200 dark:border-zinc-800'
                       }`}
                     >
                       <AnimatePresence mode="wait" initial={false}>
@@ -195,8 +209,8 @@ export function PlansSection({
                             <span
                               className={`text-sm font-medium ${
                                 plan.featured
-                                  ? 'text-slate-300'
-                                  : 'text-slate-600 dark:text-slate-400'
+                                  ? 'text-zinc-300'
+                                  : 'text-zinc-600 dark:text-zinc-400'
                               }`}
                             >
                               {currencyLabel}
@@ -205,8 +219,8 @@ export function PlansSection({
                           <div
                             className={`mt-2 flex flex-wrap items-center gap-2 text-xs tabular-nums ${
                               plan.featured
-                                ? 'text-slate-400'
-                                : 'text-slate-500 dark:text-slate-400'
+                                ? 'text-zinc-400'
+                                : 'text-zinc-500 dark:text-zinc-400'
                             }`}
                           >
                             <span>دوره {BILLING_CYCLE_LABELS[cycle]}</span>
@@ -238,7 +252,7 @@ export function PlansSection({
                     {/* Unboxed quiet metadata line */}
                     <div
                       className={`mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-6 ${
-                        plan.featured ? 'text-slate-300' : 'text-slate-600 dark:text-slate-400'
+                        plan.featured ? 'text-zinc-300' : 'text-zinc-600 dark:text-zinc-400'
                       }`}
                     >
                       <span>
@@ -256,15 +270,15 @@ export function PlansSection({
                           <Check
                             className={`mt-1 h-4 w-4 shrink-0 ${
                               plan.featured
-                                ? 'text-sky-300'
-                                : 'text-[#1D4ED8] dark:text-sky-400'
+                                ? 'text-red-400'
+                                : 'text-red-600 dark:text-red-400'
                             }`}
                           />
                           <span
                             className={
                               plan.featured
-                                ? 'text-slate-200'
-                                : 'text-slate-700 dark:text-slate-300'
+                                ? 'text-zinc-200'
+                                : 'text-zinc-700 dark:text-zinc-300'
                             }
                           >
                             {feat}
@@ -279,8 +293,8 @@ export function PlansSection({
                       onClick={() => onSelectPlan(plan, cycle)}
                       className={`btn-sheen mt-8 w-full shrink-0 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
                         plan.featured
-                          ? 'bg-white text-slate-900 hover:bg-sky-50 focus-visible:outline-white dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400'
-                          : 'bg-[#0F172A] text-white hover:bg-[#1D4ED8] focus-visible:outline-[#1D4ED8] dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-blue-600'
+                          ? 'bg-red-600 text-white shadow-lg shadow-red-950/50 hover:bg-red-500 focus-visible:outline-white'
+                          : 'bg-[#0F0F14] text-white hover:bg-red-600 focus-visible:outline-red-600 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-red-600'
                       }`}
                     >
                       انتخاب پلن {plan.name}

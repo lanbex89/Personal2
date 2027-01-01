@@ -7,13 +7,13 @@
   "settings": {
     "brandName": "Lanbex VPN",
     "navCtaText": "خرید اشتراک",
-    "heroEyebrow": "زیرساخت اختصاصی اروپا · پروتکل‌های VLESS Reality و WireGuard",
+    "heroEyebrow": "زیرساخت اختصاصی اروپا · پروتکل‌های VLESS Reality و Trojan",
     "heroTitle": "دسترسی آزاد، سریع و رمزنگاری‌شده در هر لحظه",
     "heroSubtitle": "اشتراک‌های اختصاصی Lanbex VPN با سرورهای کم‌جمعیت اروپا، پروتکل‌های نسل جدید و تحویل آنی از طریق تلگرام روی تمام دستگاه‌ها.",
     "heroCtaText": "مشاهده تعرفه‌ها",
     "heroSecondaryCta": "پشتیبانی در تلگرام",
     "heroBadgeText": "رمزنگاری سراسری بدون ذخیره گزارش فعالیت",
-    "heroImageUrl": "/src/assets/images/hero_vpn_network_1798673047992.jpg",
+    "heroImageUrl": "/src/assets/images/lanbex_hero_backdrop_1798727651746.jpg",
     "announcementEnabled": true,
     "announcementText": "تخفیف ۱۵ درصدی ویژه اولین خرید با کد WELCOME15 فعال است.",
     "announcementLinkText": "انتخاب اشتراک",
@@ -50,6 +50,32 @@
   },
   "plans": [
     {
+      "id": "plan-1db3a0f0",
+      "name": "تک کانفیگ",
+      "tagline": "تک کانفیگ با آی پی ثابت و حجم منصفانه، مناسب استفاده کوتاه",
+      "trafficGb": 20,
+      "maxDevices": 1,
+      "protocols": [
+        "VLESS Reality",
+        "Trojan"
+      ],
+      "features": [
+        "سرعت بالا بدون افت",
+        "پشتیبانی تلگرام",
+        "آی پی ثابت"
+      ],
+      "pricing": {
+        "monthly": 15000,
+        "quarterly": 40500,
+        "semiannual": 76500,
+        "annual": 135000
+      },
+      "featured": false,
+      "highlightLabel": "",
+      "active": true,
+      "sortOrder": 1
+    },
+    {
       "id": "plan-lite",
       "name": "پایه",
       "tagline": "مناسب استفاده روزمره، شبکه‌های اجتماعی و وب‌گردی",
@@ -67,25 +93,24 @@
         "پشتیبانی پاسخگو در تلگرام"
       ],
       "pricing": {
-        "monthly": 119000,
-        "quarterly": 325000,
-        "semiannual": 615000,
-        "annual": 1140000
+        "monthly": 75000,
+        "quarterly": 125000,
+        "semiannual": 175000,
+        "annual": 240000
       },
       "featured": false,
       "highlightLabel": "",
       "active": true,
-      "sortOrder": 1
+      "sortOrder": 2
     },
     {
       "id": "plan-pro",
       "name": "حرفه‌ای",
       "tagline": "انتخاب اول برای استریم، تماس تصویری و کار آنلاین",
       "trafficGb": 120,
-      "maxDevices": 3,
+      "maxDevices": 4,
       "protocols": [
         "VLESS Reality",
-        "WireGuard",
         "Trojan"
       ],
       "features": [
@@ -97,10 +122,10 @@
         "تعویض رایگان لوکیشن در صورت اختلال"
       ],
       "pricing": {
-        "monthly": 189000,
-        "quarterly": 499000,
-        "semiannual": 949000,
-        "annual": 1690000
+        "monthly": 180000,
+        "quarterly": 250000,
+        "semiannual": 300000,
+        "annual": 450000
       },
       "featured": true,
       "highlightLabel": "پیشنهاد ویژه",
@@ -115,27 +140,26 @@
       "maxDevices": 5,
       "protocols": [
         "VLESS Reality",
-        "WireGuard",
-        "ShadowTLS"
+        "Trojan"
       ],
       "features": [
         "ترافیک کاملاً نامحدود (مصرف منصفانه)",
         "اتصال همزمان ۵ دستگاه",
         "آی‌پی ثابت اختصاصی برای ترید و فریلنسری",
         "دسترسی اولویت‌دار به سرورهای پینگ پایین",
-        "گارانتی بازگشت وجه ۷ روزه",
+        "گارانتی بازگشت وجه 3 روزه",
         "پشتیبانی اولویت‌دار مستقیم در تلگرام"
       ],
       "pricing": {
-        "monthly": 299000,
-        "quarterly": 799000,
-        "semiannual": 1490000,
-        "annual": 2690000
+        "monthly": 500000,
+        "quarterly": 750000,
+        "semiannual": 1000000,
+        "annual": 1750000
       },
       "featured": false,
       "highlightLabel": "آی‌پی ثابت",
       "active": true,
-      "sortOrder": 3
+      "sortOrder": 5
     }
   ],
   "servers": [
@@ -146,8 +170,7 @@
       "code": "DE-FRA-01",
       "flag": "🇩🇪",
       "protocols": [
-        "VLESS Reality",
-        "WireGuard"
+        "VLESS Reality"
       ],
       "pingMs": 68,
       "loadPercent": 34,
@@ -176,8 +199,7 @@
       "code": "FI-HEL-01",
       "flag": "🇫🇮",
       "protocols": [
-        "VLESS Reality",
-        "ShadowTLS"
+        "VLESS Reality"
       ],
       "pingMs": 82,
       "loadPercent": 27,
@@ -191,7 +213,6 @@
       "code": "TR-IST-01",
       "flag": "🇹🇷",
       "protocols": [
-        "WireGuard",
         "Trojan"
       ],
       "pingMs": 42,
@@ -220,8 +241,7 @@
       "code": "CH-ZRH-01",
       "flag": "🇨🇭",
       "protocols": [
-        "WireGuard",
-        "ShadowTLS"
+        "VLESS Reality"
       ],
       "pingMs": 86,
       "loadPercent": 19,

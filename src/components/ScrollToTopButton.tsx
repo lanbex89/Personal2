@@ -33,7 +33,7 @@ export function ScrollToTopButton() {
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="بازگشت به بالای صفحه"
-          className="fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-800 shadow-lg backdrop-blur-md transition-colors hover:text-[#1D4ED8] dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:text-sky-400"
+          className="fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 bg-white/90 text-zinc-900 shadow-lg backdrop-blur-md transition-colors hover:text-red-600 dark:border-zinc-700/80 dark:bg-zinc-950/90 dark:text-zinc-100 dark:hover:text-red-400"
         >
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
@@ -46,7 +46,7 @@ export function ScrollToTopButton() {
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className="text-slate-200/80 dark:text-slate-800"
+              className="text-zinc-200/80 dark:text-zinc-800"
             />
             <motion.circle
               cx="22"
@@ -57,7 +57,7 @@ export function ScrollToTopButton() {
               strokeWidth="2.2"
               strokeLinecap="round"
               style={{ pathLength: smoothProgress }}
-              className="text-[#1D4ED8] dark:text-sky-400"
+              className="text-red-600 dark:text-red-500"
             />
           </svg>
           <ArrowUp className="relative h-4 w-4" />

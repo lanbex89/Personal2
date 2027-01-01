@@ -138,17 +138,17 @@ export default function App() {
 
   if (loading) {
     return (
-      <div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-[#060A14]">
-        <div className="h-16 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0B1120]" />
+      <div dir="rtl" className="min-h-screen bg-[#F8F8FA] dark:bg-[#070709]">
+        <div className="h-16 border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#0D0D12]" />
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-6">
-              <div className="h-4 w-48 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
-              <div className="h-12 w-full animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
-              <div className="h-12 w-4/5 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
-              <div className="h-20 w-full animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="h-4 w-48 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+              <div className="h-12 w-full animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+              <div className="h-12 w-4/5 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+              <div className="h-20 w-full animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
             </div>
-            <div className="h-80 animate-pulse rounded-2xl bg-slate-200 lg:col-span-6 dark:bg-slate-800" />
+            <div className="h-80 animate-pulse rounded-2xl bg-zinc-200 lg:col-span-6 dark:bg-zinc-800" />
           </div>
         </div>
       </div>
@@ -157,10 +157,10 @@ export default function App() {
 
   if (error || !storefront) {
     return (
-      <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F8FAFC] p-6 text-center dark:bg-[#060A14]">
-        <div className="max-w-md rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-[#0E1525]">
-          <h1 className="text-lg font-bold text-slate-900 dark:text-white">مشکل در بارگذاری</h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F8F8FA] p-6 text-center dark:bg-[#070709]">
+        <div className="max-w-md rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-[#111116]">
+          <h1 className="text-lg font-bold text-zinc-900 dark:text-white">مشکل در بارگذاری</h1>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
             {error || 'اطلاعات فروشگاه در دسترس نیست.'}
           </p>
           <button
@@ -169,7 +169,7 @@ export default function App() {
               setLoading(true);
               void loadStorefront();
             }}
-            className="mt-5 rounded-lg bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] dark:bg-blue-600 dark:hover:bg-blue-500"
+            className="mt-5 rounded-lg bg-[#0F0F14] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-500"
           >
             تلاش مجدد
           </button>
@@ -180,7 +180,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div dir="rtl" className="min-h-screen w-full overflow-x-clip bg-[#F8FAFC] text-slate-900 transition-colors duration-300 dark:bg-[#060A14] dark:text-slate-100">
+      <div dir="rtl" className="min-h-screen w-full overflow-x-clip bg-[#F8F8FA] text-zinc-950 transition-colors duration-300 dark:bg-[#070709] dark:text-zinc-100">
         <Navbar
           settings={storefront.settings}
           isDark={isDark}
